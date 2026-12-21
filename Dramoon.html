@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dramoon</title>
+<meta name="claude:search" content="Loja online Dramoon: bazar gótico com brechó sem divisão de gênero, argila fria, canecas e artes. Página inicial com imagem grande, colagem de fotos sobrepostas, blocos em rosa, amarelo e azul-noite. Vitrine com filtros de categoria, tamanho, preço e busca, sacola e checkout em três etapas com envio por WhatsApp ou Instagram.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Pirata+One&family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('dramoon-theme')||'light')}catch(e){}</script>
+<link rel="stylesheet" href="./app.css?v=17">
+</head>
+<body>
+<div class="announcement" aria-hidden="true">
+  <div class="announcement-track">
+    <span>Peças únicas · roupas sem gênero · argila feita à mão · peças disponíveis na vitrine</span>
+    <span>Peças únicas · roupas sem gênero · argila feita à mão · peças disponíveis na vitrine</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Dramoon — início"><img class="brand-logo brand-logo-light" src="./logos_dra/logo-claro.png" alt="Dramoon"><img class="brand-logo brand-logo-dark" src="./logos_dra/logo-escuro.png" alt="Dramoon"></a>
+  <nav class="main-nav" aria-label="Seções"></nav>
+  <div class="header-actions">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema" title="Alternar tema claro ou escuro"><span id="themeIcon">☾</span></button>
+    <button class="cart-button" id="openCart" type="button" aria-label="Abrir sacola">Sacola <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="hero-kicker" id="heroKicker">Ateliê &amp; brechó autoral</p>
+      <h1 id="heroTitle">Peças únicas <span id="heroAccent">Seu estilo inteiro.</span></h1>
+      <p class="hero-description" id="heroDescription">Peças garimpadas e objetos feitos à mão para quem escolhe o próprio jeito de existir. Sem divisão, sem repetição, sem pressa.</p>
+      <div class="hero-actions"><a class="button button-primary" href="#shop">Explorar a vitrine</a><a class="button" href="#como-comprar">Como comprar</a></div>
+      <div class="hero-stats"><div><strong id="availableCount">0</strong><span id="availableCountLabel">peças disponíveis</span></div><div><strong>3x</strong><span>sem juros no crédito</span></div><div><strong>1</strong><span>cada peça única</span></div></div>
+    </div>
+    <div class="hero-media" id="heroMedia" aria-label="Identidade visual Dramoon"><div class="hero-media-grid"><div class="hero-card"><img class="logo-art" src="./logos_dra/Lua_Roxa.png" alt="Logo Dramoon com lua em aquarela roxa"></div><div class="hero-card"><img class="logo-art" src="./logos_dra/Horizontal.png" alt="Logo Dramoon com asa de morcego"></div><div class="hero-card"><img class="logo-art" src="./logos_dra/Lua_Dra.png" alt="Logo Dramoon com lua crescente ilustrada"></div></div></div>
+  </section>
+
+  <section class="process" id="como-comprar" aria-label="Como comprar">
+    <div><b>1</b><span>Escolha as peças disponíveis</span></div>
+    <div><b>2</b><span>Revise a sacola e os dados</span></div>
+    <div><b>3</b><span>Finalize pelo WhatsApp ou Instagram</span></div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="section-heading"><h2>A vitrine</h2><p id="catalogUpdated">Atualizado automaticamente pela planilha</p></div>
+    <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Categorias"></div>
+    <div class="filters">
+      <div class="filter"><label for="typeFilter">Tipo de peça</label><select id="typeFilter"><option value="">Todos</option></select></div>
+      <div class="filter"><label for="sizeFilter">Tamanho</label><select id="sizeFilter"><option value="">Todos</option></select></div>
+      <div class="filter"><label for="priceFilter">Preço</label><select id="priceFilter"><option value="">Todos</option><option value="a">Até R$ 15</option><option value="b">R$ 15 a R$ 30</option><option value="c">Acima de R$ 30</option><option value="d">A combinar</option></select></div>
+      <div class="filter"><label for="sortFilter">Ordenar</label><select id="sortFilter"><option value="">Destaques</option><option value="new">Mais novos</option><option value="lo">Menor preço</option><option value="hi">Maior preço</option></select></div>
+      <div class="filter filter-search"><label for="searchFilter">Buscar</label><input id="searchFilter" type="search" placeholder="Nome, código ou descrição"></div>
+      <button class="filter-clear" id="clearFilters" type="button">Limpar filtros</button>
+    </div>
+    <div class="results-bar"><span id="foundCount"></span><div class="status-key" aria-label="Legenda dos status"><span><i></i>Disponível</span><span><i></i>Reservado</span><span><i></i>Vendido</span></div></div>
+    <p class="catalog-intro" id="catalogIntro"></p>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section class="story">
+    <div class="story-media"><img class="story-logo" src="./logos_dra/Asa_Morc.png" alt="Logo Dramoon com asa de morcego" loading="lazy" decoding="async"></div>
+    <div class="story-copy"><p class="hero-kicker">Dramoon studio</p><h2>Mais que roupa. Seu jeito de existir.</h2><p>Peças garimpadas, objetos feitos à mão e escolhas conscientes. Cada item tem uma história — e você decide o próximo capítulo.</p><a class="button button-primary" href="#shop">Ver todas as peças</a></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div><div class="footer-brand">Dramoon</div><p>Ateliê, brechó e arte sem regras.</p></div>
+  <div><h3>A vitrine</h3><nav class="footer-nav" id="footerNav"></nav></div>
+  <div><h3>Como funciona</h3><a href="#como-comprar">Passo a passo</a><p>Pix, crédito ou débito presencial. Retirada e entrega combinadas na conversa.</p></div>
+  <div><h3>Contato</h3><a href="https://ig.me/m/dramoon._" target="_blank" rel="noopener">Instagram @dramoon._</a></div>
+</footer>
+
+<div class="cart-toast" id="cartToast"><span id="cartToastCount">Sacola vazia</span><button class="button button-primary" id="openCartToast" type="button">Finalizar</button></div>
+<div class="coupon-toast" id="couponToast" role="status" aria-live="polite"><strong id="couponToastTitle">Cupom aplicado</strong><span id="couponToastText"></span></div>
+
+<div class="sheet-backdrop" id="checkoutBackdrop" role="dialog" aria-modal="true" aria-label="Finalizar pedido">
+  <div class="sheet">
+    <div class="sheet-head"><h2>Seu pedido</h2><button class="sheet-close" id="checkoutClose" type="button">Fechar</button></div>
+    <div class="checkout-steps" id="checkoutSteps"></div>
+    <div class="checkout-body" id="checkoutBody"></div>
+    <div class="checkout-footer" id="checkoutFooter"></div>
+    <p class="checkout-message" id="checkoutMessage" role="status"></p>
+  </div>
+</div>
+
+<script src="./app.js?v=19"></script>
+</body>
+</html>
