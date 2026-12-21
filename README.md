@@ -13,11 +13,18 @@ Colunas:
 - `status`: `available`, `reserved` ou `sold`
 - `sizes`: tamanho único ou vários separados por `|`
 - `note`: descrição curta
-- `image`: caminho da imagem ou vazio
+- `image`: caminho manual de imagem, somente se não usar o padrão por código
+- `images`: caminhos manuais extras, separados por `|`; normalmente deixe vazio
 - `emoji`: emoji usado quando não houver imagem
 - `color`: cor de fundo em hexadecimal
 
 Ao recarregar a página, o site lê novamente o CSV.
+
+### Padrão das fotos
+
+As fotos são encontradas automaticamente pelo código da peça. Salve-as em `catalog_images` com o código exato do CSV, um hífen e a numeração com dois dígitos, por exemplo `BR-007-01.png`, `BR-007-02.png` e assim por diante até `06`. A numeração deve começar em `01` e seguir sem pular números.
+
+O site aceita `.jpg`, `.jpeg`, `.png` e `.webp` em letras minúsculas. Basta colocar o próximo arquivo na pasta; não precisa preencher `image` ou `images`. Ao recarregar, ele entra no carrossel. O padrão funciona para Brechó, Argila, Canecas e Artes.
 
 ## Visualizar localmente
 

@@ -1,12 +1,13 @@
 "use strict";
 
-const FALLBACK_CATALOG = `code,category,subcategory,name,price,status,sizes,note,image,emoji,color
+const FALLBACK_CATALOG = `code,category,subcategory,name,price,status,sizes,note,image,emoji,color,images
 BR-001,brecho,bolsas,Bolsa preta e marrom,35,available,Único,Semi nova, super conservada.,,👜,#d9cfc4
 BR-002,brecho,calcados,Bota preta de cadarço,27,available,39,A forma é grande, calça 38/39.,,🥾,#cfd6d9
 BR-003,brecho,bolsas,Bolsa jeans cinza,15,available,Único,"Linda, com defeito no zíper.",,🎒,#d6d2cf
 BR-004,brecho,camisas,"Blusa “see you in hell”",10,available,M,Super confortável.,,🖤,#cbc4cf
 BR-005,brecho,saias,Saia de pedrinhas,15,reserved,G,"Bordada, muito bonita.",,👗,#d9c9cf
 BR-006,brecho,camisas,Blusinha preta coladinha,10,sold,P|M,"Preta, básica e coladinha.",,👚,#cfd3d9
+BR-007,brecho,vestidos,"Vestido roxo com babados",,available,A confirmar,"Mangas bufantes e babado na barra; fotos da frente e das costas.",,👗,#d3c4e7,
 AR-001,argila,incensarios,Incensário Jake (Hora de Aventura),25,available,Único,Sob encomenda.,,🏺,#f4d77a
 AR-002,argila,incensarios,Incensário corações e boca,,reserved,Único,Sob encomenda.,,💋,#ff9fbf
 AR-003,argila,cinzeiros,Cinzeiro com personagem pintada,,available,Único,Sob encomenda.,,🖤,#c9a9b8
@@ -25,6 +26,8 @@ const CATEGORIES = {
 
 const WHATSAPP = "556284666450";
 const INSTAGRAM = "dramoon._";
+const MAX_PRODUCT_PHOTOS = 6;
+const PRODUCT_PHOTO_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
 let catalog = [];
 let currentCategory = "brecho";
 let filters = { type: "", size: "", price: "", sort: "", query: "" };
@@ -78,19 +81,54 @@ function parseCSV(text) {
 }
 
 function normalizeCatalog(rows) {
-  return rows.map(row => ({
-    code: row.code,
-    category: row.category,
-    subcategory: row.subcategory,
-    name: row.name,
-    price: row.price === "" ? null : Number(row.price),
-    status: ["available","reserved","sold"].includes(row.status) ? row.status : "available",
-    sizes: row.sizes ? row.sizes.split("|").map(size => size.trim()).filter(Boolean) : ["Único"],
-    note: row.note,
-    image: row.image,
-    emoji: row.emoji || "✦",
-    color: row.color || "#ded8ea"
-  })).filter(item => item.code && item.name);
+  return rows.map(row => {
+    const images = [...new Set([row.image, ...(row.images || "").split("|")]
+      .map(path => path.trim()).filter(Boolean))];
+    return {
+      code: row.code,
+      category: row.category,
+      subcategory: row.subcategory,
+      name: row.name,
+      price: row.price === "" ? null : Number(row.price),
+      status: ["available","reserved","sold"].includes(row.status) ? row.status : "available",
+      sizes: row.sizes ? row.sizes.split("|").map(size => size.trim()).filter(Boolean) : ["Único"],
+      note: row.note,
+      image: images[0] || "",
+      images,
+      emoji: row.emoji || "✦",
+      color: row.color || "#ded8ea"
+    };
+  }).filter(item => item.code && item.name);
+}
+
+async function findNumberedPhoto(code, number) {
+  const fileNumber = String(number).padStart(2, "0");
+  for (const extension of PRODUCT_PHOTO_EXTENSIONS) {
+    const path = `catalog_images/${encodeURIComponent(code)}-${fileNumber}.${extension}`;
+    let response;
+    try {
+      response = await fetch(`./${path}`, { method: "HEAD", cache: "no-store" });
+    } catch (error) {
+      console.warn(`Não foi possível verificar a foto ${path}.`, error);
+      return "";
+    }
+    if (response.ok) return path;
+    if (response.status !== 404) {
+      console.warn(`A verificação da foto ${path} respondeu com HTTP ${response.status}.`);
+      return "";
+    }
+  }
+  return "";
+}
+
+async function discoverProductPhotos(item) {
+  const discovered = [];
+  for (let number = 1; number <= MAX_PRODUCT_PHOTOS; number++) {
+    const path = await findNumberedPhoto(item.code, number);
+    if (!path) break;
+    discovered.push(path);
+  }
+  return [...new Set([...discovered, ...item.images])].slice(0, MAX_PRODUCT_PHOTOS);
 }
 
 async function loadCatalog() {
@@ -104,7 +142,11 @@ async function loadCatalog() {
   } catch (error) {
     console.warn("Não foi possível carregar catalog.csv; usando catálogo de demonstração.", error);
   }
-  catalog = normalizeCatalog(parseCSV(csv));
+  const items = normalizeCatalog(parseCSV(csv));
+  catalog = await Promise.all(items.map(async item => {
+    const images = await discoverProductPhotos(item);
+    return { ...item, image: images[0] || "", images };
+  }));
   el("catalogUpdated").textContent = catalogMessage;
 }
 
@@ -216,7 +258,8 @@ function renderProducts() {
     const actionText = item.status === "sold" ? "Vendido" : item.status === "reserved" ? "Reservado" : inCart ? "Na sacola · remover" : "Adicionar à sacola";
     return `<article class="product-card">
       <div class="product-media" style="background:${escapeHtml(item.color)}">
-        ${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">` : `<span class="product-placeholder" aria-hidden="true">${escapeHtml(item.emoji)}</span>`}
+        ${item.image ? `<img class="product-photo" data-photo-index="0" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} — foto 1 de ${item.images.length}" loading="lazy" decoding="async">` : `<span class="product-placeholder" aria-hidden="true">${escapeHtml(item.emoji)}</span>`}
+        ${item.images.length > 1 ? `<button class="product-photo-control product-photo-previous" type="button" data-code="${escapeHtml(item.code)}" data-photo-step="-1" aria-label="Foto anterior de ${escapeHtml(item.name)}">&#8249;</button><span class="product-photo-counter" aria-live="polite">01 / ${String(item.images.length).padStart(2, "0")}</span><button class="product-photo-control product-photo-next" type="button" data-code="${escapeHtml(item.code)}" data-photo-step="1" aria-label="Próxima foto de ${escapeHtml(item.name)}">&#8250;</button>` : ""}
         <span class="product-status ${item.status}">${statusLabel(item.status)}</span>
       </div>
       <div class="product-category"><span>${escapeHtml(subLabel)}</span><span class="product-code">${escapeHtml(item.code)}</span></div>
@@ -226,6 +269,20 @@ function renderProducts() {
       <button type="button" class="product-action" data-code="${escapeHtml(item.code)}" aria-pressed="${inCart}" ${unavailable ? "disabled" : ""}>${actionText}</button>
     </article>`;
   }).join("");
+
+  qs(grid, ".product-photo-control").forEach(button => button.addEventListener("click", () => {
+    const item = catalog.find(product => product.code === button.dataset.code);
+    const media = button.closest(".product-media");
+    const image = media?.querySelector(".product-photo");
+    const counter = media?.querySelector(".product-photo-counter");
+    if (!item || !image || !counter || item.images.length < 2) return;
+    const currentIndex = Number(image.dataset.photoIndex);
+    const nextIndex = (currentIndex + Number(button.dataset.photoStep) + item.images.length) % item.images.length;
+    image.dataset.photoIndex = String(nextIndex);
+    image.src = item.images[nextIndex];
+    image.alt = `${item.name} — foto ${nextIndex + 1} de ${item.images.length}`;
+    counter.textContent = `${String(nextIndex + 1).padStart(2, "0")} / ${String(item.images.length).padStart(2, "0")}`;
+  }));
 
   qs(grid, ".product-action").forEach(button => button.addEventListener("click", () => {
     const code = button.dataset.code;
