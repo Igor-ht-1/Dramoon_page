@@ -706,3 +706,9 @@ body.modal-open { overflow: hidden; }
   .story-copy { padding: 48px 8%; }
   .story-copy h2 { font-size: clamp(2.8rem, 11vw, 4.5rem); }
 }
+.hero{
+  background:
+    linear-gradient(rgba(21,10,51,.55), rgba(21,10,51,.85)),
+    url("./media/hero.jpg") center/cover no-repeat;
+  min-height:70vh;
+}
