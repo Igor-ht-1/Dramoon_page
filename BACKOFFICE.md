@@ -48,11 +48,12 @@ Fretes pré-definidos estão em `app.js`, em `SHIPPING_OPTIONS`:
 
 Para alterar valores, edite o objeto correspondente.
 
-## Logos das categorias
+## Identidade visual das categorias
 
-Em `app.js`, dentro de `CATEGORIES`, cada categoria aceita:
+Em `app.js`, dentro de `CATEGORIES`, cada categoria aceita um logo opcional:
 
-- `mark`: texto curto, como `BH`, `AF`, `CA` ou `AR`
-- `logo`: caminho opcional da imagem
+- `logo`: caminho da imagem, exibida junto ao nome completo da categoria
 
 Exemplo: `logo: "media/logos/brecho.svg"`
+
+Sem logo, a categoria aparece somente com seu nome, sem abreviação.

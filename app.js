@@ -15,12 +15,12 @@ CA-001,canecas,,Caneca personalizada,,available,Único,Escolha o tema e descreva
 AT-001,artes,,Arte sob encomenda,,available,Único,Digital ou física. Descreva o que você quer.,,🎨,#f0c9a9`;
 
 const CATEGORIES = {
-  brecho: { label: "Brechó", mark: "BH", logo: "", countLabel: "roupas disponíveis", kicker: "Ateliê & brechó autoral", title: "Peças únicas", accent: "Seu estilo inteiro.", description: "Garimpos únicos, roupas com história e achados que merecem uma segunda vida. Escolha a peça que combina com você.", icons: ["👚","🧥","👜"], intro: "Roupas e acessórios garimpados: cada peça tem sua história.",
+  brecho: { label: "Brechó", logo: "", countLabel: "roupas disponíveis", kicker: "Ateliê & brechó autoral", title: "Peças únicas", accent: "Seu estilo inteiro.", description: "Garimpos únicos, roupas com história e achados que merecem uma segunda vida. Escolha a peça que combina com você.", icons: ["👚","🧥","👜"], intro: "Roupas e acessórios garimpados: cada peça tem sua história.",
     subs: [["vestidos","Vestidos"],["saias","Saias"],["camisas","Camisas e blusas"],["calcas","Calças e shorts"],["casacos","Casacos"],["bolsas","Bolsas"],["calcados","Calçados"],["acess","Acessórios"]] },
-  argila: { label: "Argila fria", mark: "AF", logo: "", countLabel: "modelos de argila disponíveis", kicker: "Feito à mão", title: "Pequenas formas", accent: "Grandes histórias.", description: "Argila fria modelada em personagens, símbolos e ideias. Cada peça é feita sob medida para combinar com o seu mundo.", icons: ["🏺","🫖","✨"], intro: "Feito à mão. Dá para encomendar com outras cores e personagens.",
+  argila: { label: "Argila fria", logo: "", countLabel: "modelos de argila disponíveis", kicker: "Feito à mão", title: "Pequenas formas", accent: "Grandes histórias.", description: "Argila fria modelada em personagens, símbolos e ideias. Cada peça é feita sob medida para combinar com o seu mundo.", icons: ["🏺","🫖","✨"], intro: "Feito à mão. Dá para encomendar com outras cores e personagens.",
     subs: [["incensarios","Incensários"],["cinzeiros","Cinzeiros"],["isqueiros","Capas de isqueiro"]] },
-  canecas: { label: "Canecas", mark: "CA", logo: "", countLabel: "modelos de caneca disponíveis", kicker: "Rituais personalizados", title: "Sua xícara", accent: "Seu universo.", description: "Canecas feitas para cafés, chás e momentos favoritos, com personagens, frases ou temas escolhidos por você.", icons: ["☕","✦","🎨"], intro: "Canecas personalizadas. Conte a ideia nas observações da peça.", subs: [] },
-  artes: { label: "Artes", mark: "AR", logo: "", countLabel: "opções de arte disponíveis", kicker: "Ilustração sob encomenda", title: "Sua ideia", accent: "Ganha contorno.", description: "Arte digital ou física criada a partir da sua referência. Ideal para presentes, posters, capas e lembranças autorais.", icons: ["🎨","🖋️","✦"], intro: "Artes digitais ou físicas, feitas sob pedido.", subs: [] }
+  canecas: { label: "Canecas", logo: "", countLabel: "modelos de caneca disponíveis", kicker: "Rituais personalizados", title: "Sua xícara", accent: "Seu universo.", description: "Canecas feitas para cafés, chás e momentos favoritos, com personagens, frases ou temas escolhidos por você.", icons: ["☕","✦","🎨"], intro: "Canecas personalizadas. Conte a ideia nas observações da peça.", subs: [] },
+  artes: { label: "Artes", logo: "", countLabel: "opções de arte disponíveis", kicker: "Ilustração sob encomenda", title: "Sua ideia", accent: "Ganha contorno.", description: "Arte digital ou física criada a partir da sua referência. Ideal para presentes, posters, capas e lembranças autorais.", icons: ["🎨","🖋️","✦"], intro: "Artes digitais ou físicas, feitas sob pedido.", subs: [] }
 };
 
 const WHATSAPP = "556284666450";
@@ -121,7 +121,7 @@ function statusLabel(status) {
 }
 
 function categoryMark(category) {
-  return `<span class="category-mark">${category.logo ? `<img src="${escapeHtml(category.logo)}" alt="">` : escapeHtml(category.mark)}</span>`;
+  return category.logo ? `<span class="category-mark"><img src="${escapeHtml(category.logo)}" alt=""></span>` : "";
 }
 
 function applyTheme(theme) {
