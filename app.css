@@ -92,8 +92,11 @@ a { color: inherit; }
 .hero-media.thrift-hero .hero-card:nth-child(2) { background: #d7c3ae; }
 .hero-media.thrift-hero .hero-card:nth-child(3) { background: #c9d2c2; }
 
-.process { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--sage); border-block: 1px solid rgba(23,19,47,.08); }
-.process div { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 12px 5%; border-right: 1px solid rgba(23,19,47,.12); font-size: .88rem; font-weight: 700; }
+.process { display: grid; grid-template-columns: repeat(3, 1fr); scroll-margin-top: 100px; background: var(--sage); border-block: 1px solid rgba(23,19,47,.08); }
+.process-heading { grid-column: 1 / -1; padding: 18px 5% 4px; }
+.process-heading h2 { margin: 0; font-family: Anton, Impact, sans-serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 400; line-height: 1; text-transform: uppercase; }
+.process-heading p { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+.process > div:not(.process-heading) { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 12px 5%; border-right: 1px solid rgba(23,19,47,.12); font-size: .88rem; font-weight: 700; }
 .process div:last-child { border-right: 0; }
 .process b { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--white); }
 
@@ -718,7 +721,7 @@ body.modal-open { overflow: hidden; }
   .hero-media-grid { inset: 18px; gap: 9px; }
 
   .process { grid-template-columns: 1fr; padding: 8px 16px; }
-  .process div { min-height: 56px; padding: 8px 0; border-right: 0; border-bottom: 1px solid rgba(23,19,47,.12); }
+  .process > div:not(.process-heading) { min-height: 56px; padding: 8px 0; border-right: 0; border-bottom: 1px solid rgba(23,19,47,.12); }
   .process div:last-child { border-bottom: 0; }
 
   .shop { padding: 48px 16px 72px; }
