@@ -95,12 +95,17 @@ function normalizeCatalog(rows) {
 
 async function loadCatalog() {
   let csv = FALLBACK_CATALOG;
+  let catalogMessage = "Usando catálogo de demonstração";
   try {
     const response = await fetch("./catalog.csv", { cache: "no-store" });
-    if (response.ok) csv = await response.text();
-  } catch (_) {}
+    if (!response.ok) throw new Error(`catalog.csv respondeu com HTTP ${response.status}`);
+    csv = await response.text();
+    catalogMessage = "CSV carregado; recarregue para ver alterações";
+  } catch (error) {
+    console.warn("Não foi possível carregar catalog.csv; usando catálogo de demonstração.", error);
+  }
   catalog = normalizeCatalog(parseCSV(csv));
-  el("catalogUpdated").textContent = "Atualizado automaticamente pela planilha";
+  el("catalogUpdated").textContent = catalogMessage;
 }
 
 async function loadPromotions() {

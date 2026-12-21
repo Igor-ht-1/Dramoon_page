@@ -752,3 +752,38 @@ body.modal-open { overflow: hidden; }
   .filters { gap: 8px; padding: 10px; }
   .site-footer { grid-template-columns: 1fr; gap: 24px; }
 }
+
+.button-primary:hover { transform: translateY(-3px) rotate(-1deg); }
+.category-tab,
+.product-action,
+.filter-clear,
+.cart-button,
+.theme-toggle {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.category-tab:hover,
+.product-action:hover:not(:disabled),
+.filter-clear:hover,
+.cart-button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(23,19,47,.12); }
+.theme-toggle:hover { transform: rotate(12deg); box-shadow: 0 6px 14px rgba(23,19,47,.14); }
+.button:active,
+.category-tab:active,
+.product-action:active:not(:disabled),
+.filter-clear:active,
+.cart-button:active,
+.theme-toggle:active { transform: scale(.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .button-primary:hover,
+  .category-tab:hover,
+  .product-action:hover:not(:disabled),
+  .filter-clear:hover,
+  .cart-button:hover,
+  .theme-toggle:hover,
+  .button:active,
+  .category-tab:active,
+  .product-action:active:not(:disabled),
+  .filter-clear:active,
+  .cart-button:active,
+  .theme-toggle:active { transform: none !important; }
+}

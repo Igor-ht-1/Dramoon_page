@@ -27,7 +27,11 @@ Abra um terminal na pasta e execute:
 python -m http.server 5500
 ```
 
-Depois acesse `http://localhost:5500/Dramoon.html`.
+Depois acesse `http://localhost:5500/`.
+
+## Atualizar pelo GitHub
+
+Edite `catalog.csv` e envie a alteração para o repositório. Depois que o GitHub Pages concluir a publicação, recarregue o site para buscar as peças atualizadas. O catálogo é carregado novamente a cada abertura ou recarga da página.
 
 ## Google Planilhas
 
