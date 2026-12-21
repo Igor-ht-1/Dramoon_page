@@ -57,6 +57,7 @@ const SHIPPING_OPTIONS = [
 const el = id => document.getElementById(id);
 const qs = (root, selector) => Array.from(root.querySelectorAll(selector));
 const escapeHtml = value => String(value ?? "").replace(/[&<>"]/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[char]));
+const isImageSource = value => /^https?:\/\/\S+$/i.test(value) || /\.(?:jpe?g|png|webp|gif|avif|svg|bmp)(?:[?#].*)?$/i.test(value);
 
 function parseCSV(text) {
   const rows = [];
@@ -83,7 +84,12 @@ function parseCSV(text) {
 function normalizeCatalog(rows) {
   return rows.map(row => {
     const images = [...new Set([row.image, ...(row.images || "").split("|")]
-      .map(path => path.trim()).filter(Boolean))];
+      .map(value => String(value ?? "").trim())
+      .filter(path => {
+        if (!path || isImageSource(path)) return Boolean(path);
+        console.warn(`Imagem inválida no CSV da peça ${row.code}, ignorada.`);
+        return false;
+      }))];
     return {
       code: row.code,
       category: row.category,
