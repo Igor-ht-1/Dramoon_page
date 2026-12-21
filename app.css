@@ -84,6 +84,7 @@ a { color: inherit; }
 .hero-card:nth-child(2) { background: #ded5ec; }
 .hero-card:nth-child(3) { background: #d4dce8; }
 .hero-card img { width: 100%; height: 100%; object-fit: cover; }
+.hero-card .hero-feature-art { object-fit: contain; background: #476f4d; }
 .hero-card .logo-art { object-fit: contain; background: #eeeadd; }
 .hero-card span { font-size: clamp(3.5rem, 8vw, 7rem); filter: grayscale(.2); }
 .hero-media.thrift-hero { background: linear-gradient(135deg, #eee6d9, #ded2c2); }
@@ -705,10 +706,4 @@ body.modal-open { overflow: hidden; }
   .story-media .story-logo { width: min(100%, 420px); }
   .story-copy { padding: 48px 8%; }
   .story-copy h2 { font-size: clamp(2.8rem, 11vw, 4.5rem); }
-}
-.hero{
-  background:
-    linear-gradient(rgba(21,10,51,.55), rgba(21,10,51,.85)),
-    url("./media/hero.jpg") center/cover no-repeat;
-  min-height:70vh;
 }
