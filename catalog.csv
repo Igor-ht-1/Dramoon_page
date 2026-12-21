@@ -3,8 +3,8 @@ BR-001,brecho,bolsas,Bolsa preta e marrom,35,available,Único,"Semi nova, super 
 BR-002,brecho,calcados,Bota preta de cadarço,27,available,39,"A forma é grande, calça 38/39.",,🥾,#cfd6d9
 BR-003,brecho,bolsas,Bolsa jeans cinza,15,available,Único,"Linda, com defeito no zíper.",,🎒,#d6d2cf
 BR-004,brecho,camisas,"Blusa “see you in hell”",10,available,M,Super confortável.,,🖤,#cbc4cf
-BR-005,brecho,saias,Saia de pedrinhas,15,available,G,"Bordada, muito bonita.",,👗,#d9c9cf
-BR-006,brecho,camisas,Blusinha preta coladinha,10,available,P|M,"Preta, básica e coladinha.",,👚,#cfd3d9
+BR-005,brecho,saias,Saia de pedrinhas,15,reserved,G,"Bordada, muito bonita.",,👗,#d9c9cf
+BR-006,brecho,camisas,Blusinha preta coladinha,10,sold,P|M,"Preta, básica e coladinha.",,👚,#cfd3d9
 AR-001,argila,incensarios,Incensário Jake (Hora de Aventura),25,available,Único,Sob encomenda.,,🏺,#f4d77a
 AR-002,argila,incensarios,Incensário corações e boca,,reserved,Único,Sob encomenda.,,💋,#ff9fbf
 AR-003,argila,cinzeiros,Cinzeiro com personagem pintada,,available,Único,Sob encomenda.,,🖤,#c9a9b8

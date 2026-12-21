@@ -365,8 +365,8 @@ function renderCheckout() {
       const item = catalog.find(entry => entry.code === code);
       if (!item) return;
       html += `<div class="cart-line">
-        <div class="cart-thumb" style="background:${escapeHtml(item.color)}">
-          ${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">` : `<span aria-hidden="true">${escapeHtml(item.emoji)}</span>`}
+        <div class="cart-thumb" data-fallback="${escapeHtml(item.emoji || "🛍️")}" style="background:${escapeHtml(item.color)}">
+          ${item.image ? `<img src="${escapeHtml(item.image)}" alt="">` : `<span aria-hidden="true">${escapeHtml(item.emoji)}</span>`}
         </div>
         <div class="cart-line-info">
           <strong>${escapeHtml(item.name)}</strong>
@@ -430,6 +430,12 @@ function renderCheckout() {
       </div>`;
   }
   el("checkoutBody").innerHTML = html;
+  qs(el("checkoutBody"), ".cart-thumb img").forEach(image => image.addEventListener("error", () => {
+    const fallback = document.createElement("span");
+    fallback.setAttribute("aria-hidden", "true");
+    fallback.textContent = image.parentElement.dataset.fallback || "🛍️";
+    image.replaceWith(fallback);
+  }, { once: true }));
   if (el("checkoutFooter")) {
     if (checkoutStep === 1) {
       el("checkoutFooter").innerHTML = codes.length
