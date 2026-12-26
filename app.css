@@ -107,7 +107,7 @@ a { color: inherit; }
 .category-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 5px 0; }
 .category-tab { flex: none; min-height: 42px; padding: 8px 18px; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
 .category-tab[aria-selected="true"] { border-color: var(--navy); background: var(--navy); color: var(--white); }
-.filters { display: grid; grid-template-columns: 150px 150px 150px 160px minmax(180px, 1fr) auto; gap: 10px; align-items: end; padding: 16px; border: 1px solid var(--line); background: var(--white); }
+.filters { display: grid; grid-template-columns: 140px 120px 130px 140px 150px minmax(180px, 1fr) auto; gap: 10px; align-items: end; padding: 16px; border: 1px solid var(--line); background: var(--white); }
 .filter label { display: block; margin-bottom: 5px; color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .filter select, .filter input { width: 100%; height: 42px; border: 1px solid var(--line); border-radius: 0; background: var(--white); padding: 0 10px; color: var(--ink); }
 .filter-clear { height: 42px; border: 1px solid var(--navy); background: var(--white); color: var(--navy); cursor: pointer; font-weight: 800; }

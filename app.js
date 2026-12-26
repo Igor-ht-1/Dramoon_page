@@ -1,19 +1,6 @@
 "use strict";
 
-const FALLBACK_CATALOG = `code,category,subcategory,name,price,status,sizes,note,image,emoji,color,images
-BR-001,brecho,bolsas,Bolsa preta e marrom,35,available,Único,Semi nova, super conservada.,,👜,#d9cfc4
-BR-002,brecho,calcados,Bota preta de cadarço,27,available,39,A forma é grande, calça 38/39.,,🥾,#cfd6d9
-BR-003,brecho,bolsas,Bolsa jeans cinza,15,available,Único,"Linda, com defeito no zíper.",,🎒,#d6d2cf
-BR-004,brecho,camisas,"Blusa “see you in hell”",10,available,M,Super confortável.,,🖤,#cbc4cf
-BR-005,brecho,saias,Saia de pedrinhas,15,reserved,G,"Bordada, muito bonita.",,👗,#d9c9cf
-BR-006,brecho,camisas,Blusinha preta coladinha,10,sold,P|M,"Preta, básica e coladinha.",,👚,#cfd3d9
-BR-007,brecho,vestidos,"Vestido roxo com babados",,available,A confirmar,"Mangas bufantes e babado na barra; fotos da frente e das costas.",,👗,#d3c4e7,
-AR-001,argila,incensarios,Incensário Jake (Hora de Aventura),25,available,Único,Sob encomenda.,,🏺,#f4d77a
-AR-002,argila,incensarios,Incensário corações e boca,,reserved,Único,Sob encomenda.,,💋,#ff9fbf
-AR-003,argila,cinzeiros,Cinzeiro com personagem pintada,,available,Único,Sob encomenda.,,🖤,#c9a9b8
-AR-004,argila,isqueiros,Capa de isqueiro de argila,,available,Único,Vários modelos.,,🔥,#9fd0ee
-CA-001,canecas,,Caneca personalizada,,available,Único,Escolha o tema e descreva na sacola.,,☕,#a9c9f0
-AT-001,artes,,Arte sob encomenda,,available,Único,Digital ou física. Descreva o que você quer.,,🎨,#f0c9a9`;
+const FALLBACK_CATALOG = `code,category,subcategory,name,price,status,sizes,note,image,emoji,color,images,product_colors`;
 
 const CATEGORIES = {
   brecho: { label: "Brechó", logo: "", countLabel: "roupas disponíveis", kicker: "Ateliê & brechó autoral", title: "Peças únicas", accent: "Seu estilo inteiro.", description: "Garimpos únicos, roupas com história e achados que merecem uma segunda vida. Escolha a peça que combina com você.", icons: ["👚","🧥","👜"], intro: "Roupas e acessórios garimpados: cada peça tem sua história.",
@@ -30,7 +17,7 @@ const MAX_PRODUCT_PHOTOS = 6;
 const PRODUCT_PHOTO_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
 let catalog = [];
 let currentCategory = "brecho";
-let filters = { type: "", size: "", price: "", sort: "", query: "" };
+let filters = { type: "", size: "", color: "", price: "", sort: "", query: "" };
 let cart = {};
 let checkoutStep = 1;
 let customer = {
@@ -102,26 +89,29 @@ function normalizeCatalog(rows) {
       image: images[0] || "",
       images,
       emoji: row.emoji || "✦",
-      color: row.color || "#ded8ea"
+      color: row.color || "#ded8ea",
+      productColors: String(row.product_colors || "").split("|").map(color => color.trim().toLowerCase()).filter(Boolean)
     };
   }).filter(item => item.code && item.name);
 }
 
 async function findNumberedPhoto(code, number) {
-  const fileNumber = String(number).padStart(2, "0");
-  for (const extension of PRODUCT_PHOTO_EXTENSIONS) {
-    const path = `catalog_images/${encodeURIComponent(code)}-${fileNumber}.${extension}`;
-    let response;
-    try {
-      response = await fetch(`./${path}`, { method: "HEAD", cache: "no-store" });
-    } catch (error) {
-      console.warn(`Não foi possível verificar a foto ${path}.`, error);
-      return "";
-    }
-    if (response.ok) return path;
-    if (response.status !== 404) {
-      console.warn(`A verificação da foto ${path} respondeu com HTTP ${response.status}.`);
-      return "";
+  const fileNumbers = [...new Set([String(number), String(number).padStart(2, "0")])];
+  for (const fileNumber of fileNumbers) {
+    for (const extension of PRODUCT_PHOTO_EXTENSIONS) {
+      const path = `catalog_images/${encodeURIComponent(code)}-${fileNumber}.${extension}`;
+      let response;
+      try {
+        response = await fetch(`./${path}`, { method: "HEAD", cache: "no-store" });
+      } catch (error) {
+        console.warn(`Não foi possível verificar a foto ${path}.`, error);
+        return "";
+      }
+      if (response.ok) return path;
+      if (response.status !== 404) {
+        console.warn(`A verificação da foto ${path} respondeu com HTTP ${response.status}.`);
+        return "";
+      }
     }
   }
   return "";
@@ -198,9 +188,10 @@ function buildNavigation() {
 }
 
 function resetFilters() {
-  filters = { type: "", size: "", price: "", sort: "", query: "" };
+  filters = { type: "", size: "", color: "", price: "", sort: "", query: "" };
   el("typeFilter").value = "";
   el("sizeFilter").value = "";
+  el("colorFilter").value = "";
   el("priceFilter").value = "";
   el("sortFilter").value = "";
   el("searchFilter").value = "";
@@ -221,6 +212,17 @@ function renderSizes() {
   el("sizeFilter").value = filters.size;
 }
 
+function renderColors() {
+  const colors = [...new Set(catalog
+    .filter(item => item.category === currentCategory)
+    .flatMap(item => item.productColors))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  el("colorFilterGroup").hidden = currentCategory !== "brecho";
+  el("colorFilter").innerHTML = `<option value="">Todas</option>${colors.map(color =>
+    `<option value="${escapeHtml(color)}">${escapeHtml(color.charAt(0).toLocaleUpperCase("pt-BR") + color.slice(1))}</option>`
+  ).join("")}`;
+  el("colorFilter").value = filters.color;
+}
+
 function renderTypes() {
   const category = CATEGORIES[currentCategory];
   const types = category.subs.map(([key, label]) => ({ key, label }))
@@ -235,6 +237,7 @@ function matchesFilters(item) {
   if (item.category !== currentCategory) return false;
   if (filters.type && item.subcategory !== filters.type) return false;
   if (filters.size && !item.sizes.includes(filters.size)) return false;
+  if (filters.color && !item.productColors.includes(filters.color)) return false;
   if (filters.price === "a" && !(item.price != null && item.price <= 15)) return false;
   if (filters.price === "b" && !(item.price != null && item.price > 15 && item.price <= 30)) return false;
   if (filters.price === "c" && !(item.price != null && item.price > 30)) return false;
@@ -315,6 +318,7 @@ function render() {
   renderCategoryTabs();
   renderTypes();
   renderSizes();
+  renderColors();
   renderProducts();
   const availableInCategory = catalog.filter(item => item.category === currentCategory && item.status === "available").length;
   el("availableCount").textContent = availableInCategory;
@@ -609,10 +613,11 @@ function openCheckout() {
 
 el("typeFilter").addEventListener("change", event => { filters.type = event.target.value; renderProducts(); });
 el("sizeFilter").addEventListener("change", event => { filters.size = event.target.value; renderProducts(); });
+el("colorFilter").addEventListener("change", event => { filters.color = event.target.value; renderProducts(); });
 el("priceFilter").addEventListener("change", event => { filters.price = event.target.value; renderProducts(); });
 el("sortFilter").addEventListener("change", event => { filters.sort = event.target.value; renderProducts(); });
 el("searchFilter").addEventListener("input", event => { filters.query = event.target.value.trim(); renderProducts(); });
-el("clearFilters").addEventListener("click", () => { resetFilters(); renderTypes(); renderSizes(); renderProducts(); });
+el("clearFilters").addEventListener("click", () => { resetFilters(); renderTypes(); renderSizes(); renderColors(); renderProducts(); });
 el("openCart").addEventListener("click", openCheckout);
 el("openCartToast").addEventListener("click", openCheckout);
 el("checkoutClose").addEventListener("click", closeCheckout);

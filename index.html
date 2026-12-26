@@ -8,7 +8,7 @@
 <link rel="icon" type="image/jpeg" href="./logos_dra/hero.jpg?v=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('dramoon-theme')||'light')}catch(e){}</script>
-<link rel="stylesheet" href="./app.css?v=35">
+<link rel="stylesheet" href="./app.css?v=36">
 </head>
 <body>
 <div class="announcement" aria-hidden="true">
@@ -52,6 +52,7 @@
     <div class="filters">
       <div class="filter"><label for="typeFilter">Tipo de peça</label><select id="typeFilter"><option value="">Todos</option></select></div>
       <div class="filter"><label for="sizeFilter">Tamanho</label><select id="sizeFilter"><option value="">Todos</option></select></div>
+      <div class="filter filter-color" id="colorFilterGroup" hidden><label for="colorFilter">Cor</label><select id="colorFilter"><option value="">Todas</option></select></div>
       <div class="filter"><label for="priceFilter">Preço</label><select id="priceFilter"><option value="">Todos</option><option value="a">Até R$ 15</option><option value="b">R$ 15 a R$ 30</option><option value="c">Acima de R$ 30</option><option value="d">A combinar</option></select></div>
       <div class="filter"><label for="sortFilter">Ordenar</label><select id="sortFilter"><option value="">Destaques</option><option value="new">Mais novos</option><option value="lo">Menor preço</option><option value="hi">Maior preço</option></select></div>
       <div class="filter filter-search"><label for="searchFilter">Buscar</label><input id="searchFilter" type="search" placeholder="Nome, código ou descrição"></div>
@@ -88,6 +89,6 @@
   </div>
 </div>
 
-<script src="./app.js?v=23"></script>
+<script src="./app.js?v=26"></script>
 </body>
 </html>

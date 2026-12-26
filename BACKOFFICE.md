@@ -4,6 +4,8 @@
 
 Edite `catalog.csv` e recarregue o site.
 
+O gerenciador de cadastro fica em `Dramoon_admin/catalog-admin.html`, fora da pasta publicada da vitrine. Abra-o localmente e selecione o `catalog.csv` atual para preservar os itens existentes. Ele sugere códigos por tipo e gera o catálogo e as fotos organizados em um ZIP. Não copie a pasta `Dramoon_admin` para a publicação.
+
 ### Colunas
 
 - `code`: código único da peça
@@ -14,15 +16,16 @@ Edite `catalog.csv` e recarregue o site.
 - `status`: `available`, `reserved` ou `sold`
 - `sizes`: um tamanho ou vários separados por `|`
 - `note`: descrição curta
-- `image`: caminho da foto, por exemplo `media/BR-001-1.jpg`
+- `image`: caminho manual da foto principal; normalmente deixe vazio para usar as fotos reconhecidas automaticamente em `catalog_images`
 - `emoji`: usado apenas se não houver foto
 - `color`: cor de fundo hexadecimal
+- `product_colors`: cor ou cores reais da peça, separadas por `|` (ex.: `preto|marrom`); usado no filtro de cor do Brechó
 
 ## Postar fotos
 
-Coloque os arquivos em `media/` usando o padrão `CODIGO-NUMERO.jpg`.
+Coloque os arquivos em `catalog_images/` usando o padrão `CODIGO-NUMERO.jpg`, por exemplo `VE-001-1.jpg` ou `BL-001-1.jpg`. Até seis fotos por peça, começando em `1` e sem pular números. O site também aceita o formato antigo com dois dígitos.
 
-Exemplo: `BR-001-1.jpg`.
+Prefixos de roupas: `VE` vestidos, `SA` saias, `BL` blusas/camisas, `CL` calças/shorts, `CS` casacos, `SP` sapatos, `BO` bolsas e `AC` acessórios. Argila usa `AR`, canecas `CN` e artes `AT`. Cada tipo tem sua própria sequência iniciada em `001`; registros antigos podem manter os códigos atuais. Ao carregar o CSV, o gerenciador também conta os registros antigos pela categoria e subcategoria, mesmo que tenham códigos como `BR-001`, e sugere o próximo número sem renomeá-los.
 
 ## Criar cupons
 
