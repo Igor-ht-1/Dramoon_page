@@ -134,7 +134,7 @@ async function loadCatalog() {
     const response = await fetch("./catalog.csv", { cache: "no-store" });
     if (!response.ok) throw new Error(`catalog.csv respondeu com HTTP ${response.status}`);
     csv = await response.text();
-    catalogMessage = "CSV carregado; recarregue para ver alterações";
+    catalogMessage = "Catálogo atualizado";
   } catch (error) {
     console.warn("Não foi possível carregar catalog.csv; usando catálogo de demonstração.", error);
   }
