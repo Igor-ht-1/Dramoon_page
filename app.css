@@ -83,7 +83,7 @@ a { color: inherit; }
 .hero-card:first-child { grid-row: 1 / 3; }
 .hero-card:nth-child(2) { background: #ded5ec; }
 .hero-card:nth-child(3) { background: #d4dce8; }
-.hero-card img { width: 100%; height: 100%; object-fit: cover; }
+.hero-card img { width: 93%; height: 100%; object-fit: cover; }
 .hero-card .hero-feature-art { object-fit: contain; background: #476f4d; }
 .hero-card .logo-art { object-fit: contain; background: #eeeadd; }
 .hero-card span { font-size: clamp(3.5rem, 8vw, 7rem); filter: grayscale(.2); }
