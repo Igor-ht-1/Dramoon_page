@@ -88,9 +88,8 @@ a { color: inherit; }
 .hero-card .logo-art { object-fit: contain; background: #eeeadd; }
 .hero-card span { font-size: clamp(3.5rem, 8vw, 7rem); filter: grayscale(.2); }
 .hero-media.thrift-hero { background: linear-gradient(135deg, #eee6d9, #ded2c2); }
-.hero-media.thrift-hero .hero-card:first-child { background: #f1ecf8; }
-.hero-media.thrift-hero .hero-card:nth-child(2) { background: #e7dff2; }
-.hero-media.thrift-hero .hero-card:nth-child(3) { background: #dde5f0; }
+.hero-media.thrift-hero { background: linear-gradient(135deg, #eee8f7, #b9c9e8); }
+.hero-media.thrift-hero .hero-card { background: rgba(255,255,255,.4); border-color: rgba(23,19,47,.10); }
 :root[data-theme="dark"] .hero-media.thrift-hero .hero-card { background: #17182f; }
 
 .process { display: grid; grid-template-columns: repeat(3, 1fr); scroll-margin-top: 100px; background: #8faed0; border-block: 1px solid rgba(23,19,47,.08); }
