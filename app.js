@@ -33,6 +33,8 @@ let promotions = [];
 let appliedCoupon = null;
 let couponInput = "";
 let lastSubtotal = 0;
+let activeProductCode = "";
+let activeProductPhotoIndex = 0;
 
 const SHIPPING_OPTIONS = [
   { id: "retirada", label: "Retirada", detail: "Combinamos o local", price: 0 },
@@ -299,6 +301,83 @@ function renderProducts() {
     updateCart();
     renderProducts();
   }));
+
+  qs(grid, ".product-card").forEach(card => card.addEventListener("click", event => {
+    if (event.target.closest(".product-action") || event.target.closest(".product-photo-control")) return;
+    const code = card.querySelector(".product-action")?.dataset.code;
+    if (code) openProductModal(code);
+  }));
+}
+
+function openProductModal(code) {
+  const item = catalog.find(product => product.code === code);
+  if (!item) return;
+  activeProductCode = code;
+  activeProductPhotoIndex = 0;
+  renderProductModal(item);
+  el("productModalBackdrop").classList.add("open");
+  document.body.classList.add("modal-open");
+  el("productModalClose")?.focus();
+}
+
+function renderProductModal(item) {
+  const subLabel = CATEGORIES[currentCategory].subs.find(sub => sub[0] === item.subcategory)?.[1] || CATEGORIES[currentCategory].label;
+  const inCart = !!cart[item.code];
+  const unavailable = item.status !== "available";
+  const actionText = item.status === "sold" ? "Vendido" : item.status === "reserved" ? "Reservado" : inCart ? "Remover da sacola" : "Adicionar à sacola";
+  const image = item.images[activeProductPhotoIndex] || "";
+
+  el("productModal").innerHTML = `
+    <div class="product-modal-gallery" style="background:${escapeHtml(item.color)}">
+      ${image ? `<img id="productModalImage" src="${escapeHtml(image)}" alt="${escapeHtml(item.name)} — foto ${activeProductPhotoIndex + 1} de ${item.images.length}">` : `<span class="product-modal-placeholder" aria-hidden="true">${escapeHtml(item.emoji)}</span>`}
+      ${item.images.length > 1 ? `<button class="modal-photo-control modal-photo-previous" type="button" aria-label="Foto anterior">&#8249;</button><button class="modal-photo-control modal-photo-next" type="button" aria-label="Próxima foto">&#8250;</button><span class="modal-photo-counter">${String(activeProductPhotoIndex + 1).padStart(2, "0")} / ${String(item.images.length).padStart(2, "0")}</span>` : ""}
+    </div>
+    <div class="product-modal-info">
+      <div class="product-modal-top"><span class="product-modal-code">${escapeHtml(item.code)}</span><button class="product-modal-close" id="productModalClose" type="button" aria-label="Fechar">×</button></div>
+      <h2 id="productModalTitle">${escapeHtml(item.name)}</h2>
+      <div class="product-modal-meta"><span>${statusLabel(item.status)}</span><span>${escapeHtml(subLabel)}</span><span>Tam. ${escapeHtml(item.sizes.join(" / "))}</span></div>
+      <p class="product-modal-price">${formatPrice(item.price)}</p>
+      <p class="product-modal-note">${escapeHtml(item.note)}</p>
+      <button type="button" class="product-action" id="productModalAction" aria-pressed="${inCart}" ${unavailable ? "disabled" : ""}>${actionText}</button>
+    </div>
+  `;
+
+  el("productModalClose").addEventListener("click", closeProductModal);
+  el("productModalAction").addEventListener("click", () => {
+    if (cart[item.code]) delete cart[item.code]; else cart[item.code] = { observations: "" };
+    updateCart();
+    renderProducts();
+    renderProductModal(item);
+  });
+
+  qs(el("productModal"), ".modal-photo-control").forEach(button => button.addEventListener("click", () => {
+    const step = button.classList.contains("modal-photo-next") ? 1 : -1;
+    activeProductPhotoIndex = (activeProductPhotoIndex + step + item.images.length) % item.images.length;
+    renderProductModal(item);
+  }));
+
+  el("productModalImage")?.addEventListener("click", () => openPhotoZoom(item.images[activeProductPhotoIndex], item.name));
+}
+
+function closeProductModal() {
+  el("productModalBackdrop").classList.remove("open");
+  if (!el("photoZoomBackdrop").classList.contains("open") && !el("checkoutBackdrop").classList.contains("open")) {
+    document.body.classList.remove("modal-open");
+  }
+  activeProductCode = "";
+  activeProductPhotoIndex = 0;
+}
+
+function openPhotoZoom(src, name) {
+  if (!src) return;
+  el("photoZoomImage").src = src;
+  el("photoZoomImage").alt = name;
+  el("photoZoomBackdrop").classList.add("open");
+}
+
+function closePhotoZoom() {
+  el("photoZoomBackdrop").classList.remove("open");
+  el("photoZoomImage").removeAttribute("src");
 }
 
 function renderHero() {
@@ -622,7 +701,15 @@ el("openCart").addEventListener("click", openCheckout);
 el("openCartToast").addEventListener("click", openCheckout);
 el("checkoutClose").addEventListener("click", closeCheckout);
 el("checkoutBackdrop").addEventListener("click", event => { if (event.target === el("checkoutBackdrop")) closeCheckout(); });
-document.addEventListener("keydown", event => { if (event.key === "Escape") closeCheckout(); });
+el("productModalBackdrop").addEventListener("click", event => { if (event.target === el("productModalBackdrop")) closeProductModal(); });
+el("photoZoomBackdrop").addEventListener("click", event => { if (event.target === el("photoZoomBackdrop")) closePhotoZoom(); });
+el("photoZoomClose").addEventListener("click", closePhotoZoom);
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  if (el("photoZoomBackdrop").classList.contains("open")) closePhotoZoom();
+  else if (el("productModalBackdrop").classList.contains("open")) closeProductModal();
+  else closeCheckout();
+});
 
 if (el("themeToggle") && !el("themeToggle").dataset.bound) {
   el("themeToggle").dataset.bound = "true";

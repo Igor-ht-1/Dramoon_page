@@ -8,7 +8,7 @@
 <link rel="icon" type="image/jpeg" href="./logos_dra/hero.jpg?v=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('dramoon-theme')||'light')}catch(e){}</script>
-<link rel="stylesheet" href="./app.css?v=36">
+<link rel="stylesheet" href="./app.css?v=37">
 </head>
 <body>
 <div class="announcement" aria-hidden="true">
@@ -79,6 +79,15 @@
 <div class="cart-toast" id="cartToast"><span id="cartToastCount">Sacola vazia</span><button class="button button-primary" id="openCartToast" type="button">Finalizar</button></div>
 <div class="coupon-toast" id="couponToast" role="status" aria-live="polite"><strong id="couponToastTitle">Cupom aplicado</strong><span id="couponToastText"></span></div>
 
+<div class="product-modal-backdrop" id="productModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+  <article class="product-modal" id="productModal"></article>
+</div>
+
+<div class="photo-zoom-backdrop" id="photoZoomBackdrop" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="photo-zoom-close" id="photoZoomClose" type="button" aria-label="Fechar foto ampliada">Fechar</button>
+  <img id="photoZoomImage" src="" alt="">
+</div>
+
 <div class="sheet-backdrop" id="checkoutBackdrop" role="dialog" aria-modal="true" aria-label="Finalizar pedido">
   <div class="sheet">
     <div class="sheet-head"><h2>Seu pedido</h2><button class="sheet-close" id="checkoutClose" type="button">Fechar</button></div>
@@ -89,6 +98,6 @@
   </div>
 </div>
 
-<script src="./app.js?v=26"></script>
+<script src="./app.js?v=27"></script>
 </body>
 </html>
