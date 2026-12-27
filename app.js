@@ -35,6 +35,7 @@ let couponInput = "";
 let lastSubtotal = 0;
 let activeProductCode = "";
 let activeProductPhotoIndex = 0;
+let photoZoomLevel = 2;
 
 const SHIPPING_OPTIONS = [
   { id: "retirada", label: "Retirada", detail: "Combinamos o local", price: 0 },
@@ -372,12 +373,20 @@ function openPhotoZoom(src, name) {
   if (!src) return;
   el("photoZoomImage").src = src;
   el("photoZoomImage").alt = name;
+  photoZoomLevel = 2;
+  el("photoZoomImage").style.transformOrigin = "center center";
+  el("photoZoomImage").style.transform = `scale(${photoZoomLevel})`;
+  el("photoZoomImage").classList.add("zoomed");
   el("photoZoomBackdrop").classList.add("open");
 }
 
 function closePhotoZoom() {
   el("photoZoomBackdrop").classList.remove("open");
   el("photoZoomImage").removeAttribute("src");
+  el("photoZoomImage").style.transform = "";
+  el("photoZoomImage").style.transformOrigin = "";
+  el("photoZoomImage").classList.remove("zoomed");
+  photoZoomLevel = 2;
 }
 
 function renderHero() {
@@ -704,6 +713,25 @@ el("checkoutBackdrop").addEventListener("click", event => { if (event.target ===
 el("productModalBackdrop").addEventListener("click", event => { if (event.target === el("productModalBackdrop")) closeProductModal(); });
 el("photoZoomBackdrop").addEventListener("click", event => { if (event.target === el("photoZoomBackdrop")) closePhotoZoom(); });
 el("photoZoomClose").addEventListener("click", closePhotoZoom);
+el("photoZoomImage").addEventListener("click", event => {
+  event.stopPropagation();
+  const image = el("photoZoomImage");
+  if (photoZoomLevel >= 3) {
+    photoZoomLevel = 1;
+  } else {
+    photoZoomLevel = photoZoomLevel === 1 ? 2 : 3;
+  }
+  if (photoZoomLevel === 1) {
+    image.style.transformOrigin = "center center";
+  } else {
+    const rect = image.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    image.style.transformOrigin = `${Math.max(0, Math.min(100, x))}% ${Math.max(0, Math.min(100, y))}%`;
+  }
+  image.style.transform = `scale(${photoZoomLevel})`;
+  image.classList.toggle("zoomed", photoZoomLevel > 1);
+});
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
   if (el("photoZoomBackdrop").classList.contains("open")) closePhotoZoom();

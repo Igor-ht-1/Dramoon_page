@@ -270,14 +270,19 @@ a { color: inherit; }
 .product-modal-note { margin: 0 0 20px; color: var(--muted); font-size: 1rem; }
 .product-modal-info .product-action { margin-top: auto; min-height: 52px; }
 
-.photo-zoom-backdrop { z-index: 120; padding: 56px 24px 24px; }
+.photo-zoom-backdrop { z-index: 120; padding: 56px 24px 24px; overflow: hidden; }
 .photo-zoom-backdrop img {
   max-width: calc(100vw - 48px);
   max-height: calc(100dvh - 80px);
   object-fit: contain;
   border-radius: 4px;
   box-shadow: 0 24px 70px rgba(0,0,0,.45);
+  cursor: zoom-in;
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform .22s ease;
 }
+.photo-zoom-backdrop img.zoomed { cursor: zoom-out; }
 .photo-zoom-close {
   position: absolute;
   right: 24px;
